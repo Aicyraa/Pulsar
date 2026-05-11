@@ -1,0 +1,9 @@
+/* game.css */
+.game {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));  /* auto grid */
+  gap: 2rem;
+  padding: 2rem;
+  align-items: start;
+}
