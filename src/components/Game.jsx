@@ -1,42 +1,32 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import Card from './Card'
 import getImages from '../services/Data'
 import '../css/Game.css'
 
 function Game() {
-   // 1. Req data when mounted and store it as ref (17 Data)
-   // 2. Every time user scores remove replace 1 unclicked iamge
-   // 3. Check everytime if player clicked the same image
-   // Way to track the clicked images
-
-   const [status, setStatus] = useState({
-      condition: 'playing',
-      score: 0,
-   })
-   
+   const [status, setStatus] = useState({ condition: 'playing', score: 0 })
    const [images, setImages] = useState([])
-   
-   // Sets ref
-   // Set currCard
-   // render
+   const [scrambledImages, setScrambledImages] = useState([]) 
 
    useEffect(() => {
-      getImages().then(images => setImages(images))
+      getImages().then(imgs => {
+         setImages(imgs)
+         setScrambledImages(imgs.slice(0, 10)) 
+      })
    }, [])
 
    function shuffle() {
       const shuffled = [...images].sort(() => Math.random() - 0.5)
       setImages(shuffled)
+      setScrambledImages(shuffled.slice(0, 10)) 
    }
 
-   if (images.length === 0) {
-      return <div> Fetching Cards... </div>
-   }
+   if (images.length === 0) return <div>Fetching Cards...</div>
 
    return (
       <div className="game">
-         {images.map(img => (
-            <Card key={img.id} url={img.url} shuffle={shuffle} />
+         {scrambledImages.map(img => (
+            <Card key={img.id} url={img.url} shuffle={shuffle} /> // ✅ img.image
          ))}
       </div>
    )
