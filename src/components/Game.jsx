@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import Card from './Card'
+import Loading from './Loading'
 import getImages from '../services/Data'
 import '../css/Game.css'
 
@@ -21,7 +22,7 @@ function Game() {
       setScrambledImages(shuffled.slice(0, 10)) 
    }
 
-   if (images.length === 0) return <div>Fetching Cards...</div>
+   if (images.length === 0) return <Loading />
 
    return (
       <div className="game">
