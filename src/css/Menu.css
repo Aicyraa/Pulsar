@@ -1,0 +1,34 @@
+.menu {
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+   height: 100%;
+   gap: 5rem;
+}
+
+#title {
+   font-size: 2.5rem;
+   font-weight: bold;
+   letter-spacing: 6px;
+}
+
+#start-btn {
+   background-color: #262628;
+   padding: 0.5rem 1.1rem;
+   font-size: 1.5rem;
+   letter-spacing: 5px;
+   outline: none;
+   border-radius: 0.7rem;
+   border: 3px solid #1d20777c;
+   transition: background-color 0.2s ease-in-out;
+   color: white;
+   width: 45%;
+   cursor: pointer;
+   min-width: 200px;
+}
+
+#start-btn:hover {
+   background-color: #6266da;
+   box-shadow: 0 0 3px #189885d5;
+}

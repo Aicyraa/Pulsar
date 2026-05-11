@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
 import './App.css'
+import Menu from './components/Menu'
+import Game from './components/Game'
 
 function App() {
-   return <></>
+   const [isPlaying, setIsPlaying] = useState(false)
+   return <>{isPlaying ? <Game /> : <Menu playingHandler={setIsPlaying}/>}</>
 }
 
 export default App
