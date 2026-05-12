@@ -3,16 +3,16 @@ import '../css/Loading.css'
 
 function Loading() {
    return (
-      <div class="solar">
-         <i class="mercury"></i>
-         <i class="venus"></i>
-         <i class="earth"></i>
-         <i class="mars"></i>
-         <i class="belt"></i>
-         <i class="jupiter"></i>
-         <i class="saturn"></i>
-         <i class="uranus"></i>
-         <i class="neptune"></i>
+      <div className="solar">
+         <i className="mercury"></i>
+         <i className="venus"></i>
+         <i className="earth"></i>
+         <i className="mars"></i>
+         <i className="belt"></i>
+         <i className="jupiter"></i>
+         <i className="saturn"></i>
+         <i className="uranus"></i>
+         <i className="neptune"></i>
       </div>
    )
 }
