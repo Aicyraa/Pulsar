@@ -1,9 +1,9 @@
 import React from 'react'
 import '../css/Card.css'
 
-function Card({ url, shuffle }) {
+function Card({ url, shuffle, animate, index }) {
    return (
-      <div className="card" onClick={shuffle}>
+      <div className={`card ${animate ? 'animate' : ''}`} onClick={shuffle} style={{transitionDelay: `${index * 60}ms`}}>
          <img src={url} alt="Card" />
       </div>
    )

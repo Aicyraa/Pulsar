@@ -1,9 +1,10 @@
+/* game.css */
 .game {
-   height: 100%;
-   display: flex;
-   flex-wrap: wrap;
-   align-items: center;
-   justify-content: center;
-   justify-items: center;
-   gap: 4.5rem;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));  /* auto grid */
+  gap: 2rem;
+  padding: 2rem;
+  align-items: start;
+  perspective: 900px;
 }
