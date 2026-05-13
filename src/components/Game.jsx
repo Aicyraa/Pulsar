@@ -11,10 +11,16 @@ function Game() {
    const [animate, setAnimate] = useState(false)
 
    useEffect(() => {
-      getImages().then(imgs => {
+      const controller = new AbortController()
+      const signal = controller.signal
+      getImages(signal).then(imgs => {
          setImages(imgs)
          setScrambledImages(imgs.slice(0, 10))
       })
+
+      return () => {
+         controller.abort()
+      }
    }, [])
 
    function shuffle() {
