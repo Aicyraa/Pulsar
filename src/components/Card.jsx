@@ -1,14 +1,27 @@
-import React from 'react'
 import '../css/Card.css'
+import { useState } from 'react'
 import CardBG from '../assets/card-bg.jpg'
+import CardFallback from '../assets/fallback.jpg'
 
 function Card({ url, shuffle, animate, index }) {
+   const [loaded, setLoaded] = useState(false)
+
    return (
       <div className={`card ${animate ? 'animate' : ''}`} onClick={shuffle}>
          <div
             className="card-inner"
-            style={{ transitionDelay: `${index * 60}ms` }}>
-            <img src={url} alt="Card Front" className="card-front" />
+            style={{ transitionDelay: animate ? `${index * 60}ms` : '0ms' }}>
+            <img
+               src={url}
+               className="card-front"
+               style={{ opacity: `${loaded ? 1 : 0}` }}
+               onLoad={() => setLoaded(true)}
+               onError={e => {
+                  e.target.onerror = null
+                  e.target.src = CardFallback
+                  setLoaded(true)
+               }}
+            />
             <img src={CardBG} alt="Card Back" className="card-back" />
          </div>
       </div>

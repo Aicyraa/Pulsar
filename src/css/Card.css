@@ -4,7 +4,7 @@
    border-radius: 0.8rem;
    cursor: pointer;
    user-select: none;
-   perspective: 1000px; 
+   perspective: 1000px;
 }
 
 .card-inner {
@@ -12,9 +12,11 @@
    height: 100%;
    position: relative;
    transform-style: preserve-3d;
-   transition: transform 0.6s ease, box-shadow 0.3s ease-out;
+   transition:
+      transform 0.6s ease,
+      box-shadow 0.3s ease-out;
    border-radius: 0.8rem;
-   box-shadow: 0 0 10px black; 
+   box-shadow: 0 0 10px black;
 }
 
 .card:hover .card-inner {
@@ -40,12 +42,41 @@
 }
 
 /* shuffle animation */
+.card.animate {
+   pointer-events: none;
+}
+
 .card.animate .card-inner {
    transform: rotateY(180deg);
-   pointer-events: none;
 }
 
 /* keep flipped during hover, no scale glitch */
 .card.animate:hover .card-inner {
    transform: rotateY(180deg);
+}
+
+.card-skeleton {
+   position: absolute;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 100%;
+   border-radius: 0.8rem;
+   background: linear-gradient(90deg, #1a1a2e 25%, #2a2a4e 50%, #1a1a2e 75%);
+   background-size: 200% 100%;
+   animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+   0% {
+      background-position: 200% 0;
+   }
+   100% {
+      background-position: -200% 0;
+   }
+}
+
+/* smooth fade-in when image is ready */
+.card-front {
+   transition: opacity 0.3s ease;
 }
