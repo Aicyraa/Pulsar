@@ -1,5 +1,20 @@
 :root {
-   --bg-base: hsl(213, 80%, 6%);
+   /* Backgrounds */
+   --bg-main: hsl(220, 50%, 5%);
+   --bg-secondary: hsl(230, 50%, 8%);
+   --bg-subtle: hsl(220, 30%, 7%);
+   --bg-accent: hsl(260, 50%, 22%);
+   --bg-highlight: hsl(230, 30%, 16%);
+   /* Text */
+   --text-primary: hsl(220, 50%, 93%);
+   --text-secondary: hsl(220, 20%, 70%);
+}
+
+@font-face {
+   font-family: 'Dash Horizon';
+   src: url(../assets/DashHorizon.ttf) format('truetype'), url(../assets/DashHorizon.woff) format('woff2');
+   font-weight: bolder;
+   font-style: normal;
 }
 
 * {
@@ -14,5 +29,11 @@ body {
 }
 
 body {
-   font-family: Verdana, Geneva, Tahoma, sans-serif;
+   font-family: 'Dash Horizon', Verdana, Geneva, Tahoma, sans-serif;
+   background-color: var(--bg-main) ;
+   
+}
+
+button {
+   font-family: 'Dash Horizon';
 }

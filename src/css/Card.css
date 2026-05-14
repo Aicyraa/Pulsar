@@ -18,12 +18,12 @@
       transform 0.6s ease,
       box-shadow 0.3s ease-out;
    border-radius: 0.8rem;
-   box-shadow: 0 0 10px black;
+   box-shadow: 0 0 10px hsl(0, 0%, 6%, .8);
 }
 
 .card:hover .card-inner {
    transform: scale(1.08) translateY(-15px);
-   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+   box-shadow: 0 20px 40px hsl(0, 0%, 6%, .8);
 }
 
 .card-front,
@@ -37,6 +37,10 @@
    left: 0;
    backface-visibility: hidden;
    border-radius: 0.8rem;
+}
+
+.card-front {
+   filter: brightness(70%);
 }
 
 .card-back {
