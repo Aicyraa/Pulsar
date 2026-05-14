@@ -5,7 +5,12 @@ function Menu({ playingHandler }) {
    return (
       <div className="menu">
          <h1 id="title"> Pulsar </h1>
-         <button type="button" onClick={() => playingHandler(true)} id="start-btn"> Start</button>
+         <button
+            type="button"
+            onClick={() => playingHandler(true)}
+            id="start-btn">
+            Start
+         </button>
       </div>
    )
 }

@@ -12,7 +12,9 @@
 
 @font-face {
    font-family: 'Dash Horizon';
-   src: url(../assets/DashHorizon.ttf) format('truetype'), url(../assets/DashHorizon.woff) format('woff2');
+   src:
+      url(../assets/DashHorizon.ttf) format('truetype'),
+      url(../assets/DashHorizon.woff) format('woff2');
    font-weight: bolder;
    font-style: normal;
 }
@@ -29,9 +31,9 @@ body {
 }
 
 body {
-   font-family: 'Dash Horizon', Verdana, Geneva, Tahoma, sans-serif;
-   background-color: var(--bg-main) ;
-   
+   font-family:
+      'Dash Horizon', Verdana, Geneva, Tahoma, sans-serif;
+   background-color: var(--bg-main);
 }
 
 button {

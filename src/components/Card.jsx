@@ -7,11 +7,16 @@ function Card({ id, url, checkCard, animate, index }) {
    const [loaded, setLoaded] = useState(false)
 
    return (
-      <div className={`card ${animate ? 'animate' : ''}`} onClick={checkCard}>
-         
+      <div
+         className={`card ${animate ? 'animate' : ''}`}
+         onClick={checkCard}>
          <div
             className="card-inner"
-            style={{ transitionDelay: animate ? `${index * 60}ms` : '0ms' }}>
+            style={{
+               transitionDelay: animate
+                  ? `${index * 60}ms`
+                  : '0ms',
+            }}>
             <img
                src={url}
                id={id}
@@ -24,7 +29,11 @@ function Card({ id, url, checkCard, animate, index }) {
                   setLoaded(true)
                }}
             />
-            <img src={CardBG} alt="Card Back" className="card-back" />
+            <img
+               src={CardBG}
+               alt="Card Back"
+               className="card-back"
+            />
          </div>
       </div>
    )

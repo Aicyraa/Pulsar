@@ -7,9 +7,14 @@ import getImages from '../services/Data'
 import '../css/Game.css'
 
 function Game() {
-   const [status, setStatus] = useState({ condition: 'playing', score: 0 })
+   const [status, setStatus] = useState({
+      condition: 'playing',
+      score: 0,
+   })
    const [images, setImages] = useState([])
-   const [scrambledImages, setScrambledImages] = useState([])
+   const [scrambledImages, setScrambledImages] = useState(
+      [],
+   )
    const [animate, setAnimate] = useState(false)
 
    useEffect(() => {
@@ -33,9 +38,14 @@ function Game() {
          setStatus({ ...status, condition: 'loss' })
       } else {
          const newImages = [...images].map(image =>
-            image.id == targetImage.id ? { ...image, isClicked: true } : image,
+            image.id == targetImage.id
+               ? { ...image, isClicked: true }
+               : image,
          )
-         const newStatus = { ...status, score: status.score + 1 }
+         const newStatus = {
+            ...status,
+            score: status.score + 1,
+         }
          shuffle(newImages, newStatus)
       }
    }
@@ -44,7 +54,9 @@ function Game() {
       setAnimate(true)
 
       setTimeout(() => {
-         const shuffled = newImages.sort(() => Math.random() - 0.5)
+         const shuffled = newImages.sort(
+            () => Math.random() - 0.5,
+         )
          setImages(shuffled)
          setStatus(newStatus)
          setScrambledImages(shuffled.slice(0, 10))
@@ -69,7 +81,10 @@ function Game() {
    return (
       <div className="game">
          <div className="game-header">
-            <Score score={status.score} totalClick={status.totalCLick} />
+            <Score
+               score={status.score}
+               totalClick={status.totalCLick}
+            />
          </div>
          <div
             className={`game-body ${status.condition == 'loss' ? 'restart' : ''}`}>

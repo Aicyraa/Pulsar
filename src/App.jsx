@@ -6,7 +6,15 @@ import Loading from './components/Loading'
 
 function App() {
    const [isPlaying, setIsPlaying] = useState(false)
-   return <>{isPlaying ? <Game /> : <Menu playingHandler={setIsPlaying}/>}</>
+   return (
+      <>
+         {isPlaying ? (
+            <Game />
+         ) : (
+            <Menu playingHandler={setIsPlaying} />
+         )}
+      </>
+   )
 }
 
 export default App
