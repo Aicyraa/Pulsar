@@ -16,6 +16,7 @@ async function getImages(signal) {
    const filtered = data.collection.items.map((data, index) => ({
       id: index,
       url: data.links[0].href,
+      isClicked: false
    }))
    return filtered
 }
